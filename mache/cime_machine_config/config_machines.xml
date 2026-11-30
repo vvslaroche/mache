@@ -4869,43 +4869,28 @@
 
       <modules compiler="gnu.*">
         <command name="load">PrgEnv-gnu/8.5.0</command>
-        <command name="load">gcc/12.2.0</command>
-        <command name="load">cray-libsci/23.05.1.4</command>
+        <command name="load">gcc/12.3.0</command>
+        <command name="load">cray-libsci/23.12.5</command>
       </modules>
-
       <modules compiler="nvidia.*">
-        <command name="load">PrgEnv-nvidia/8.4.0</command>
-        <command name="load">nvidia/22.7</command>
-        <command name="load">cray-libsci/23.05.1.4</command>
+        <command name="load">PrgEnv-nvidia/8.6.0</command>
+        <command name="load">cray-libsci/23.12.5</command>
       </modules>
-
       <modules compiler="gnugpu">
-        <command name="load">cudatoolkit/22.7_11.7</command>
-        <command name="load">craype-accel-nvidia80</command>
+        <command name="load">cudatoolkit/12.6.0</command>
+        <command name="load">craype-accel-nvidia/80</command>
       </modules>
-
       <modules compiler="nvidiagpu">
-        <command name="load">cudatoolkit/22.7_11.7</command>
-        <command name="load">craype-accel-nvidia80</command>
-        <command name="load">gcc-mixed/11.2.0</command>
+        <command name="load">cudatoolkit/12.6.0</command>
+        <command name="load">craype-accel-nvidia/80</command>
       </modules>
-
-      <modules compiler="gnu">
-        <command name="load">craype-accel-host</command>
-      </modules>
-
-      <modules compiler="nvidia">
-        <command name="load">craype-accel-host</command>
-      </modules>
-
       <modules>
-        <command name="load">craype-accel-host</command>
-        <command name="load">craype/2.7.21</command>
-        <command name="load">cray-mpich/8.1.26</command>
-        <command name="load">cray-hdf5-parallel/1.12.2.3</command>
-        <command name="load">cray-netcdf-hdf5parallel/4.9.0.3</command>
-        <command name="load">cray-parallel-netcdf/1.12.3.3</command>
-        <command name="load">cmake/3.27.7</command>
+        <command name="load">craype/2.7.30</command>
+        <command name="load">cray-mpich/8.1.28</command>
+        <command name="load">cray-hdf5-parallel/1.12.2.9</command>
+        <command name="load">cray-netcdf-hdf5parallel/4.9.0.9</command>
+        <command name="load">cray-parallel-netcdf/1.12.3.9</command>
+        <command name="load">cmake/3.29.6</command>
       </modules>
     </module_system>
 
@@ -4926,10 +4911,15 @@
       <env name="MPICH_COLL_SYNC">MPI_Bcast</env>
       <env name="NETCDF_PATH">$ENV{CRAY_NETCDF_HDF5PARALLEL_PREFIX}</env>
       <env name="PNETCDF_PATH">$ENV{CRAY_PARALLEL_NETCDF_PREFIX}</env>
-      <env name="PKG_CONFIG_PATH">/usr/projects/e3sm/cudatoolkit:$ENV{PKG_CONFIG_PATH}</env>
     </environment_variables>
-    <environment_variables compiler="gnu">
-      <env name="LD_LIBRARY_PATH">/opt/cray/pe/gcc/12.2.0/snos/lib64:$ENV{LD_LIBRARY_PATH}</env>
+    <environment_variables compiler="gnu.*">
+      <env name="LD_LIBRARY_PATH">/usr/projects/hpcsoft/tce/23.12/cos3-x86_64-cc80/compilers/gcc/12.3.0/lib64:$ENV{LD_LIBRARY_PATH}</env>
+    </environment_variables>
+    <environment_variables compiler="gnugpu" mpilib="mpich">
+      <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
+    </environment_variables>
+    <environment_variables compiler="nvidiagpu" mpilib="mpich">
+      <env name="MPICH_GPU_SUPPORT_ENABLED">1</env>
     </environment_variables>
     <resource_limits>
       <resource name="RLIMIT_STACK">-1</resource>
